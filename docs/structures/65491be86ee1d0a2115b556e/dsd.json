@@ -1,0 +1,97 @@
+{
+    "name": "Person Name",
+    "description": "",
+    "Attributes": [
+        {
+            "name": "FamilyName",
+            "type": "data type",
+            "dataType": "line",
+            "occurs": "once",
+            "required": "no",
+            "_id": "65491e3799dfdd3a0412a7cc"
+        },
+        {
+            "name": "GivenName1",
+            "type": "data type",
+            "dataType": "line",
+            "occurs": "many",
+            "required": "no",
+            "_id": "65491e3799dfdd3a0412a7cd"
+        },
+        {
+            "name": "Title",
+            "type": "data type",
+            "dataType": "lookup",
+            "occurs": "once",
+            "required": "no",
+            "_id": "65491e3799dfdd3a0412a7ce",
+            "idEnumeration": "687e07d95dd66bc87bfd5e84",
+            "Enumeration": {
+                "_id": "687e07d95dd66bc87bfd5e84",
+                "name": "Person Titles",
+                "idStructure": null,
+                "status": "in use",
+                "Terms": [
+                    {
+                        "_id": "687e07d95dd66bc87bfd5e85",
+                        "term": "Mr"
+                    },
+                    {
+                        "_id": "687e07d95dd66bc87bfd5e86",
+                        "term": "Mrs"
+                    },
+                    {
+                        "_id": "687e07d95dd66bc87bfd5e87",
+                        "term": "Ms"
+                    },
+                    {
+                        "_id": "687e07d95dd66bc87bfd5e88",
+                        "term": "Squadron Leader"
+                    },
+                    {
+                        "_id": "687e07d95dd66bc87bfd5e89",
+                        "term": "Wing Commander"
+                    }
+                ],
+                "createdAt": "2025-07-21T09:26:49.444Z",
+                "updatedAt": "2026-01-02T11:04:01.100Z",
+                "namespace": "http://savviuk.org/dict/PersonTitles#",
+                "prefix": "listPersonTitles",
+                "DataDictionary": {
+                    "_id": "65490fa8e0d61257b945ed46",
+                    "name": "SAVVI Dictionary",
+                    "prefix": "savviD",
+                    "idUser": 1,
+                    "status": "published",
+                    "seq": 1,
+                    "createdAt": "2023-11-06T16:09:12.286Z",
+                    "updatedAt": "2026-03-16T16:02:36.351Z",
+                    "__v": 0,
+                    "namespace": "http://savviuk.org/dict#"
+                }
+            }
+        },
+        {
+            "name": "NewAtt",
+            "type": "data type",
+            "dataType": "yes/no",
+            "_id": "67729dd8962a8d1cc563c5a1"
+        }
+    ],
+    "status": "in use",
+    "_id": "65491be86ee1d0a2115b556e",
+    "createdAt": "2025-04-07T15:29:59.891Z",
+    "updatedAt": "2025-07-21T09:48:49.217Z",
+    "DataDictionary": {
+        "_id": "65490fa8e0d61257b945ed46",
+        "name": "SAVVI Dictionary",
+        "prefix": "savviD",
+        "idUser": 1,
+        "status": "published",
+        "seq": 1,
+        "createdAt": "2023-11-06T16:09:12.286Z",
+        "updatedAt": "2026-03-16T16:02:36.351Z",
+        "__v": 0,
+        "namespace": "http://savviuk.org/dict#"
+    }
+}
