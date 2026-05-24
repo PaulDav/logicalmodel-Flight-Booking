@@ -1,0 +1,21 @@
+digraph  { 
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8]
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7]
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5]
+    
+        
+        entity_67e8fd261a2201011685a6c9 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+                <tr>
+                    <td colspan='3' bgcolor='wheat'> Booking</td></tr>
+                <tr><td bgcolor='wheat'>Attribute</td><td bgcolor='wheat'>Data Type</td><td bgcolor='wheat'>Occurs</td></tr>
+                <tr><td align='left' balign='left' valign='top'>Reference</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_67e8fd261a2201011685a6cb' align='left' balign='left' valign='top'>once</td></tr>
+                <tr><td align='left' balign='left' valign='top'>DateMade</td><td align='left' balign='left' valign='top'>date</td><td PORT='attribute_67e8fd261a2201011685a6cc' align='left' balign='left' valign='top'>once</td></tr>
+        </table>>, shape=plaintext, URL="entity_67e8fd261a2201011685a6c9"]; 
+        concept_67e8e4a41a22010116855f53 [ label="Reservation", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e4a41a22010116855f53"]; 
+        concept_67e8e56a1a2201011685600f [ label="Booking Agent", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e56a1a2201011685600f"]; 
+        concept_67e8e50e1a22010116855fa7 [ label="Customer", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e50e1a22010116855fa7"]; 
+        entity_67e8fd261a2201011685a6c9 -> concept_67e8e4a41a22010116855f53 [style="solid" xlabel="makes\l" ];
+        concept_67e8e56a1a2201011685600f -> entity_67e8fd261a2201011685a6c9 [style="solid" xlabel="takes\l" ];
+        concept_67e8e50e1a22010116855fa7 -> entity_67e8fd261a2201011685a6c9 [style="solid" xlabel="makes\l" ];
+        entity_67e8fd261a2201011685a6c9 -> concept_67e8e56a1a2201011685600f [style="solid" xlabel="booked by\l" ];}
+        

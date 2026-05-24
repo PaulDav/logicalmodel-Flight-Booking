@@ -1,0 +1,32 @@
+digraph  { 
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8]
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7]
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5]
+    
+        
+        entity_67e8fe2c1a2201011685a8c7 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+                <tr>
+                    <td colspan='3' bgcolor='wheat'> Seat</td></tr>
+                <tr><td bgcolor='wheat'>Attribute</td><td bgcolor='wheat'>Data Type</td><td bgcolor='wheat'>Occurs</td></tr>
+                <tr><td align='left' balign='left' valign='top'>SeatNumber</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_67e8fe2c1a2201011685a8c9' align='left' balign='left' valign='top'></td></tr>
+                <tr><td align='left' balign='left' valign='top'>Type</td><td align='left' balign='left' valign='top'>lookup</td><td PORT='attribute_67e8fe2c1a2201011685a8ca' align='left' balign='left' valign='top'>many</td></tr>
+                <tr><td align='left' balign='left' valign='top'>Class</td><td align='left' balign='left' valign='top'>lookup</td><td PORT='attribute_67e911d41a2201011685bce6' align='left' balign='left' valign='top'>once</td></tr>
+        </table>>, shape=plaintext, URL="entity_67e8fe2c1a2201011685a8c7"]; 
+        enumeration_692c6690e09a2c167621ddc6 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+            <tr><td colspan='2' bgcolor='seagreen1'>Seat Classes</td></tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Economy</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Club</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>First</td>
+            </tr>
+        </table>>, shape=plaintext, fillcolor="seagreen1", URL="enumeration_692c6690e09a2c167621ddc6"]; 
+        concept_67e8e4a41a22010116855f53 [ label="Reservation", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e4a41a22010116855f53"]; 
+        concept_67e8e2811a22010116855e4e [ label="Flight", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e2811a22010116855e4e"]; 
+        entity_67e8fe2c1a2201011685a8c7:attribute_67e911d41a2201011685bce6 -> enumeration_692c6690e09a2c167621ddc6 [style="solid"  arrowhead=none arrowtail=none];
+        concept_67e8e4a41a22010116855f53 -> entity_67e8fe2c1a2201011685a8c7 [style="solid" xlabel="of\l" ];
+        entity_67e8fe2c1a2201011685a8c7 -> concept_67e8e2811a22010116855e4e [style="solid" xlabel="of\l" ];}
+        

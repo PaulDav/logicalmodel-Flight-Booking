@@ -1,0 +1,62 @@
+digraph  { 
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8]
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7]
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5]
+    
+        
+        entity_67e8fc7b1a2201011685a5e8 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+                <tr>
+                    <td colspan='3' bgcolor='wheat'> Person</td></tr>
+                <tr><td bgcolor='wheat'>Attribute</td><td bgcolor='wheat'>Data Type</td><td bgcolor='wheat'>Occurs</td></tr>
+                <tr><td align='left' balign='left' valign='top'>Name</td><td align='left' balign='left' valign='top'>Person Name</td><td PORT='attribute_67e8fc7b1a2201011685a5eb' align='left' balign='left' valign='top'>once</td></tr>
+                <tr><td align='left' balign='left' valign='top'>TravelDocument</td><td align='left' balign='left' valign='top'>Identifier</td><td PORT='attribute_67e8fc7b1a2201011685a5ec' align='left' balign='left' valign='top'>many</td></tr>
+        </table>>, shape=plaintext, URL="entity_67e8fc7b1a2201011685a5e8"]; 
+        entity_67e8fc7b1a2201011685a5e8_structure_65491be86ee1d0a2115b556e [ label=<<table border='0' cellborder='1' cellspacing='0'>
+            <tr>
+                <td colspan='3' bgcolor='grey'> Person Name</td>
+            </tr>
+            <tr>
+                <td bgcolor='grey'>Attribute</td><td bgcolor='grey'>Data Type</td><td bgcolor='grey'>Occurs</td>
+            </tr>
+                        <tr><td align='left' balign='left' valign='top'>FamilyName</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_65491e3799dfdd3a0412a7cc' align='left' balign='left' valign='top'>once</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>GivenName1</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_65491e3799dfdd3a0412a7cd' align='left' balign='left' valign='top'>many</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>Title</td><td align='left' balign='left' valign='top'>lookup</td><td PORT='attribute_65491e3799dfdd3a0412a7ce' align='left' balign='left' valign='top'>once</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>NewAtt</td><td align='left' balign='left' valign='top'>yes/no</td><td PORT='attribute_67729dd8962a8d1cc563c5a1' align='left' balign='left' valign='top'></td></tr>
+        </table>>, shape=plaintext, fillcolor="grey", URL="structure_65491be86ee1d0a2115b556e"]; 
+        enumeration_687e07d95dd66bc87bfd5e84 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+            <tr><td colspan='2' bgcolor='seagreen1'>Person Titles</td></tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Mr</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Mrs</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Ms</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Squadron Leader</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Wing Commander</td>
+            </tr>
+        </table>>, shape=plaintext, fillcolor="seagreen1", URL="enumeration_687e07d95dd66bc87bfd5e84"]; 
+        entity_67e8fc7b1a2201011685a5e8_structure_654c9e1899dfdd3a0412a836 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+            <tr>
+                <td colspan='3' bgcolor='grey'> Identifier</td>
+            </tr>
+            <tr>
+                <td bgcolor='grey'>Attribute</td><td bgcolor='grey'>Data Type</td><td bgcolor='grey'>Occurs</td>
+            </tr>
+                        <tr><td align='left' balign='left' valign='top'>Scheme</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_654c9e7499dfdd3a0412a849' align='left' balign='left' valign='top'>once</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>Reference</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_654c9e7499dfdd3a0412a84a' align='left' balign='left' valign='top'>once</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>Pseudonimised?</td><td align='left' balign='left' valign='top'>yes/no</td><td PORT='attribute_654c9e7499dfdd3a0412a84b' align='left' balign='left' valign='top'>once</td></tr>
+        </table>>, shape=plaintext, fillcolor="grey", URL="structure_654c9e1899dfdd3a0412a836"]; 
+        concept_67e8e3d31a22010116855ed6 [ label="Booking", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e3d31a22010116855ed6"]; 
+        concept_67e8e4a41a22010116855f53 [ label="Reservation", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e4a41a22010116855f53"]; 
+        entity_67e8fc7b1a2201011685a5e8:attribute_67e8fc7b1a2201011685a5eb -> entity_67e8fc7b1a2201011685a5e8_structure_65491be86ee1d0a2115b556e [style="solid"  arrowhead=none arrowtail=none];
+        entity_67e8fc7b1a2201011685a5e8_structure_65491be86ee1d0a2115b556e:attribute_65491e3799dfdd3a0412a7ce -> enumeration_687e07d95dd66bc87bfd5e84 [style="solid"  arrowhead=none arrowtail=none];
+        entity_67e8fc7b1a2201011685a5e8:attribute_67e8fc7b1a2201011685a5ec -> entity_67e8fc7b1a2201011685a5e8_structure_654c9e1899dfdd3a0412a836 [style="solid"  arrowhead=none arrowtail=none];
+        entity_67e8fc7b1a2201011685a5e8 -> concept_67e8e3d31a22010116855ed6 [style="solid" xlabel="makes\l" ];
+        concept_67e8e4a41a22010116855f53 -> entity_67e8fc7b1a2201011685a5e8 [style="solid" xlabel="for\l" ];}
+        

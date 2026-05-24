@@ -1,0 +1,38 @@
+digraph  { 
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8]
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7]
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5]
+    
+        
+        structure_65491be86ee1d0a2115b556e [ label=<<table border='0' cellborder='1' cellspacing='0'>
+            <tr>
+                <td colspan='3' bgcolor='grey'> Person Name</td>
+            </tr>
+            <tr>
+                <td bgcolor='grey'>Attribute</td><td bgcolor='grey'>Data Type</td><td bgcolor='grey'>Occurs</td>
+            </tr>
+                        <tr><td align='left' balign='left' valign='top'>FamilyName</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_65491e3799dfdd3a0412a7cc' align='left' balign='left' valign='top'>once</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>GivenName1</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_65491e3799dfdd3a0412a7cd' align='left' balign='left' valign='top'>many</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>Title</td><td align='left' balign='left' valign='top'>lookup</td><td PORT='attribute_65491e3799dfdd3a0412a7ce' align='left' balign='left' valign='top'>once</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>NewAtt</td><td align='left' balign='left' valign='top'>yes/no</td><td PORT='attribute_67729dd8962a8d1cc563c5a1' align='left' balign='left' valign='top'></td></tr>
+        </table>>, shape=plaintext, fillcolor="grey", URL="structure_65491be86ee1d0a2115b556e"]; 
+        enumeration_687e07d95dd66bc87bfd5e84 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+            <tr><td colspan='2' bgcolor='seagreen1'>Person Titles</td></tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Mr</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Mrs</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Ms</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Squadron Leader</td>
+            </tr>
+            <tr>
+                <td align='left' balign='left' valign='top'>Wing Commander</td>
+            </tr>
+        </table>>, shape=plaintext, fillcolor="seagreen1", URL="enumeration_687e07d95dd66bc87bfd5e84"]; 
+        structure_65491be86ee1d0a2115b556e:attribute_65491e3799dfdd3a0412a7ce -> enumeration_687e07d95dd66bc87bfd5e84 [style="solid"  arrowhead=none arrowtail=none];}
+        

@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Booking</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                   Oxygen, Ubuntu, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1a1a1a;          /* contrast ratio > 7:1 on white — WCAG AAA */
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-content {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.25;
+      margin-top: 1.5em;
+      margin-bottom: 0.4em;
+    }
+    h1 { font-size: 2rem;    border-bottom: 2px solid #d0d7de; padding-bottom: 0.3em; }
+    h2 { font-size: 1.5rem;  border-bottom: 1px solid #d0d7de; padding-bottom: 0.2em; }
+    h3 { font-size: 1.25rem; }
+    h4 { font-size: 1.1rem;  }
+    p  { margin: 0.4em 0 0.9em; }
+
+    a       { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus { outline: 2px solid #0969da; outline-offset: 2px; } /* keyboard nav */
+
+    /* ── Images — fluid, never overflow ── */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1em 0;
+    }
+
+    /* ── Tables — horizontally scrollable on small screens ── */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      display: block;
+      overflow-x: auto;          /* scroll rather than overflow on narrow screens */
+      -webkit-overflow-scrolling: touch;
+    }
+    th, td {
+      border: 1px solid #d0d7de;
+      padding: 0.45em 0.75em;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f6f8fa;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f9f9f9; }
+
+    /* ── Code ── */
+    code {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.875em;
+      background: #f0f0f0;
+      padding: 0.1em 0.3em;
+      border-radius: 3px;
+    }
+    pre {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 1em;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; font-size: 0.875em; }
+
+    /* ── Blockquotes (used for version sections) ── */
+    blockquote {
+      border-left: 4px solid #d0d7de;
+      margin: 0.5em 0;
+      padding: 0.25em 1em;
+      color: #555;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #d0d7de;
+      margin: 2em 0;
+    }
+
+    /* ── Responsive breakpoint ── */
+    @media (max-width: 640px) {
+      .page-content { padding: 1rem; }
+      h1 { font-size: 1.5rem; }
+      h2 { font-size: 1.25rem; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      a            { color: #000; }
+      a::after     { content: ' (' attr(href) ')'; font-size: 0.8em; color: #555; }
+      .page-content { max-width: 100%; padding: 0; }
+      table        { display: table; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-content" id="main-content">
+    <h1 id="logicalmodelflightbooking">logical model: Flight Booking</h1>
+<blockquote>
+  <h2 id="versiontestofreadme">Version: Test of Readme</h2>
+  <p><em>Created: 24 May 2026</em></p>
+  <p>Testing the format of Indexes.</p>
+</blockquote>
+<p>The <strong>logical</strong> model for flight booking</p>
+<p><strong>Namespace:</strong> <code>http://models.madeup.com/flightbooking</code><br />
+<strong>Default Prefix:</strong> <code>fltb</code>  </p>
+<p><img src="./image.svg" alt="Flight Booking" /></p>
+<h2 id="renditions">Renditions</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graphviz DOT</td>
+<td><a href="./viz.dot">viz.dot</a></td>
+</tr>
+<tr>
+<td>DSD JSON</td>
+<td><a href="./dsd.json">dsd.json</a></td>
+</tr>
+<tr>
+<td>CSV</td>
+<td><a href="./logicalmodel.csv">logicalmodel.csv</a></td>
+</tr>
+<tr>
+<td>RDF Schema (Turtle)</td>
+<td><a href="./logicalmodel.ttl">logicalmodel.ttl</a></td>
+</tr>
+<tr>
+<td>XSD</td>
+<td><a href="./Flight_Booking.xsd">Flight_Booking.xsd</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="index">Index</h2>
+<h3 id="entities">Entities</h3>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#airport">Airport</a></td>
+<td><strong>and</strong> <em>Airport Code</em><br><br><em>Implements Concepts</em><br>• Airport — A place where AIRCRAFT can takeoff or land.</td>
+</tr>
+<tr>
+<td><a href="#booking">Booking</a></td>
+<td><em>Implements Concepts</em><br>• Booking — A contract between a CUSTOMER and an OPERATOR for RESERVATIONs</td>
+</tr>
+<tr>
+<td><a href="#flight">Flight</a></td>
+<td><em>Implements Concepts</em><br>• Flight — A scheduled flight of an aircraft.</td>
+</tr>
+<tr>
+<td><a href="#organisation">Organisation</a></td>
+<td>This is the Entity level description of an Organisation. this heading should be coped within in the read me.<br><br><em>Implements Concepts</em><br>• Booking Agent — An Organisation that facilitates a Booking <br>• Flight Operator — An Organisation that operates Flights</td>
+</tr>
+<tr>
+<td><a href="#person">Person</a></td>
+<td><em>Implements Concepts</em><br>• Customer — A <strong>PERSON</strong> who makes a booking<br>• Traveller — a PERSON who is a member of a booking party.</td>
+</tr>
+<tr>
+<td><a href="#reservation">Reservation</a></td>
+<td><em>Implements Concepts</em><br>• Reservation — a commitment to book a Seat.</td>
+</tr>
+<tr>
+<td><a href="#seat">Seat</a></td>
+<td><em>Implements Concepts</em><br>• Seat — A bookable seat on a FLIGHT.</td>
+</tr>
+<tr>
+<td><a href="#test-for-attribute">Test for Attribute</a></td>
+<td>Adding an Attribute when the entity is not saved</td>
+</tr>
+<tr>
+<td><a href="#test-new-entity">test new entity</a></td>
+<td>with text</td>
+</tr>
+</tbody>
+</table>
+<h3 id="structuresinsavvidictionary">Structures in SAVVI Dictionary</h3>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#coordinate">coordinate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#identifier">Identifier</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#person-name">Person Name</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="structuresinairtravel">Structures in Air Travel</h3>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#flight-number">Flight Number</a></td>
+<td>Flight numbers are structured as a two-letter airline code followed by a one to four-digit number. The airline code is assigned by the International Air Transport Association (IATA) and identifies the specific airline operating the flight. The numbers typically represent the route, and airlines often have internal systems for assigning them. While there's no universal standard, some airlines use odd numbers for outbound flights and even numbers for return flights.</td>
+</tr>
+<tr>
+<td><a href="#timeschedule">timeschedule</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="enumerationsinsavvidictionary">Enumerations in SAVVI Dictionary</h3>
+<table>
+<thead>
+<tr>
+<th>Enumeration</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#person-titles">Person Titles</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="enumerationsinairtravel">Enumerations in Air Travel</h3>
+<table>
+<thead>
+<tr>
+<th>Enumeration</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#seat-classes">Seat Classes</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="relationships">Relationships</h3>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Entity from</th>
+<th>Entity to</th>
+<th>Cardinality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#booking-makes-reservation">Booking makes Reservation</a></td>
+<td><a href="#booking">Booking</a></td>
+<td><a href="#reservation">Reservation</a></td>
+<td>one to many</td>
+</tr>
+<tr>
+<td><a href="#customer-makes-booking">Customer makes Booking</a></td>
+<td><a href="#person">Person</a></td>
+<td><a href="#booking">Booking</a></td>
+<td>one to many</td>
+</tr>
+<tr>
+<td><a href="#booking-agent-takes-booking">Booking Agent takes Booking</a></td>
+<td><a href="#organisation">Organisation</a></td>
+<td><a href="#booking">Booking</a></td>
+<td>one to many</td>
+</tr>
+<tr>
+<td><a href="#flight-has-seat">Flight has Seat</a></td>
+<td><a href="#flight">Flight</a></td>
+<td><a href="#seat">Seat</a></td>
+<td>one to many</td>
+</tr>
+<tr>
+<td><a href="#traveller-has-reservation">Traveller has Reservation</a></td>
+<td><a href="#person">Person</a></td>
+<td><a href="#reservation">Reservation</a></td>
+<td>one to many</td>
+</tr>
+<tr>
+<td><a href="#reservation-of-seat">Reservation of Seat</a></td>
+<td><a href="#reservation">Reservation</a></td>
+<td><a href="#seat">Seat</a></td>
+<td>one to many</td>
+</tr>
+<tr>
+<td><a href="#airport-departure-of-flight">Airport departure of Flight</a></td>
+<td><a href="#airport">Airport</a></td>
+<td><a href="#flight">Flight</a></td>
+<td>one to many</td>
+</tr>
+<tr>
+<td><a href="#airport-destination-of-flight">Airport destination of Flight</a></td>
+<td><a href="#airport">Airport</a></td>
+<td><a href="#flight">Flight</a></td>
+<td>one to many</td>
+</tr>
+</tbody>
+</table>
+<h2 id="entities-1">Entities</h2>
+<h3 id="airport">Airport</h3>
+<p>**and** *Airport Code*</p>
+<h4 id="implementsconceptsfromflightbooking">Implements Concepts from Flight Booking</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Airport</td>
+<td>A place where AIRCRAFT can takeoff or land.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="./entities/67e909571a2201011685b514/image.svg" alt="Airport" /></p>
+<h4 id="attributes">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td></td>
+<td>line</td>
+<td>once</td>
+</tr>
+<tr>
+<td>IATAcode</td>
+<td></td>
+<td><a href="#person-titles">Person Titles</a></td>
+<td>once</td>
+</tr>
+<tr>
+<td>MapPin</td>
+<td></td>
+<td><a href="#coordinate">coordinate</a></td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="relationships-1">Relationships</h4>
+<ul>
+<li><a href="#airport-departure-of-flight">Airport departure of Flight</a> → <a href="#flight">Flight</a></li>
+<li><a href="#airport-destination-of-flight">Airport destination of Flight</a> → <a href="#flight">Flight</a></li>
+</ul>
+<hr />
+<h3 id="booking">Booking</h3>
+<h4 id="implementsconceptsfromflightbooking-1">Implements Concepts from Flight Booking</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booking</td>
+<td>A contract between a CUSTOMER and an OPERATOR for RESERVATIONs</td>
+</tr>
+</tbody>
+</table>
+<p><img src="./entities/67e8fd261a2201011685a6c9/image.svg" alt="Booking" /></p>
+<h4 id="attributes-1">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference</td>
+<td></td>
+<td>line</td>
+<td>once</td>
+</tr>
+<tr>
+<td>DateMade</td>
+<td></td>
+<td>date</td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="relationships-2">Relationships</h4>
+<ul>
+<li><a href="#booking-makes-reservation">Booking makes Reservation</a> → <a href="#reservation">Reservation</a></li>
+<li><a href="#customer-makes-booking">Customer makes Booking</a> ← <a href="#person">Person</a></li>
+<li><a href="#booking-agent-takes-booking">Booking Agent takes Booking</a> ← <a href="#organisation">Organisation</a></li>
+</ul>
+<hr />
+<h3 id="flight">Flight</h3>
+<h4 id="implementsconceptsfromflightbooking-2">Implements Concepts from Flight Booking</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flight</td>
+<td>A scheduled flight of an aircraft.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="./entities/67e8f9c01a2201011685a0f8/image.svg" alt="Flight" /></p>
+<h4 id="attributes-2">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FlightNumber</td>
+<td></td>
+<td><a href="#flight-number">Flight Number</a></td>
+<td>once</td>
+</tr>
+<tr>
+<td>DepartureDateTime</td>
+<td></td>
+<td>datetime</td>
+<td>once</td>
+</tr>
+<tr>
+<td>ArrivalDateTime</td>
+<td></td>
+<td>datetime</td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="relationships-3">Relationships</h4>
+<ul>
+<li><a href="#flight-has-seat">Flight has Seat</a> → <a href="#seat">Seat</a></li>
+<li><a href="#airport-departure-of-flight">Airport departure of Flight</a> ← <a href="#airport">Airport</a></li>
+<li><a href="#airport-destination-of-flight">Airport destination of Flight</a> ← <a href="#airport">Airport</a></li>
+</ul>
+<hr />
+<h3 id="organisation">Organisation</h3>
+<p>This is the Entity level description of an Organisation.</p>
+<h4 id="thisheadingshouldbe">this heading should be</h4>
+<p>coped within in the read me.</p>
+<h4 id="implementsconceptsfromflightbooking-3">Implements Concepts from Flight Booking</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booking Agent</td>
+<td>An Organisation that facilitates a Booking</td>
+</tr>
+<tr>
+<td>Flight Operator</td>
+<td>An Organisation that operates Flights</td>
+</tr>
+</tbody>
+</table>
+<p><img src="./entities/67e8fb321a2201011685a343/image.svg" alt="Organisation" /></p>
+<h4 id="attributes-3">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td></td>
+<td>line</td>
+<td>once</td>
+</tr>
+<tr>
+<td>Identifier</td>
+<td></td>
+<td><a href="#identifier">Identifier</a></td>
+<td>many</td>
+</tr>
+</tbody>
+</table>
+<h4 id="relationships-4">Relationships</h4>
+<ul>
+<li><a href="#booking-agent-takes-booking">Booking Agent takes Booking</a> → <a href="#booking">Booking</a></li>
+</ul>
+<hr />
+<h3 id="person">Person</h3>
+<h4 id="implementsconceptsfromflightbooking-4">Implements Concepts from Flight Booking</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer</td>
+<td>A <strong>PERSON</strong> who makes a booking</td>
+</tr>
+<tr>
+<td>Traveller</td>
+<td>a PERSON who is a member of a booking party.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="./entities/67e8fc7b1a2201011685a5e8/image.svg" alt="Person" /></p>
+<h4 id="attributes-4">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td></td>
+<td><a href="#person-name">Person Name</a></td>
+<td>once</td>
+</tr>
+<tr>
+<td>TravelDocument</td>
+<td></td>
+<td><a href="#identifier">Identifier</a></td>
+<td>many</td>
+</tr>
+</tbody>
+</table>
+<h4 id="relationships-5">Relationships</h4>
+<ul>
+<li><a href="#customer-makes-booking">Customer makes Booking</a> → <a href="#booking">Booking</a></li>
+<li><a href="#traveller-has-reservation">Traveller has Reservation</a> → <a href="#reservation">Reservation</a></li>
+</ul>
+<hr />
+<h3 id="reservation">Reservation</h3>
+<h4 id="implementsconceptsfromflightbooking-5">Implements Concepts from Flight Booking</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reservation</td>
+<td>a commitment to book a Seat.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="./entities/67e8fd921a2201011685a7b1/image.svg" alt="Reservation" /></p>
+<h4 id="attributes-5">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference</td>
+<td></td>
+<td>line</td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="relationships-6">Relationships</h4>
+<ul>
+<li><a href="#booking-makes-reservation">Booking makes Reservation</a> ← <a href="#booking">Booking</a></li>
+<li><a href="#traveller-has-reservation">Traveller has Reservation</a> ← <a href="#person">Person</a></li>
+<li><a href="#reservation-of-seat">Reservation of Seat</a> → <a href="#seat">Seat</a></li>
+</ul>
+<hr />
+<h3 id="seat">Seat</h3>
+<h4 id="implementsconceptsfromflightbooking-6">Implements Concepts from Flight Booking</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seat</td>
+<td>A bookable seat on a FLIGHT.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="./entities/67e8fe2c1a2201011685a8c7/image.svg" alt="Seat" /></p>
+<h4 id="attributes-6">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SeatNumber</td>
+<td></td>
+<td>line</td>
+<td></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>To describe features of the seat such as  * window/middle/isle * legroom</td>
+<td>lookup</td>
+<td>many</td>
+</tr>
+<tr>
+<td>Class</td>
+<td></td>
+<td><a href="#seat-classes">Seat Classes</a></td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="relationships-7">Relationships</h4>
+<ul>
+<li><a href="#flight-has-seat">Flight has Seat</a> ← <a href="#flight">Flight</a></li>
+<li><a href="#reservation-of-seat">Reservation of Seat</a> ← <a href="#reservation">Reservation</a></li>
+</ul>
+<hr />
+<h3 id="testforattribute">Test for Attribute</h3>
+<p>Adding an Attribute when the entity is not saved</p>
+<p><img src="./entities/69bfc07390bddab1efaedaac/image.svg" alt="Test for Attribute" /></p>
+<h4 id="attributes-7">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>testatt</td>
+<td></td>
+<td>line</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="testnewentity">test new entity</h3>
+<p>with text</p>
+<p><img src="./entities/69b931c56f87db9bb4e22f15/image.svg" alt="test new entity" /></p>
+<h4 id="attributes-8">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="structuresinsavvidictionary-1">Structures in SAVVI Dictionary</h2>
+<h3 id="coordinate">coordinate</h3>
+<p><img src="./structures/6655b5f0dbfaa76fd01a57d0/image.svg" alt="coordinate" /></p>
+<h4 id="attributes-9">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lat</td>
+<td></td>
+<td>number</td>
+<td>once</td>
+</tr>
+<tr>
+<td>long</td>
+<td></td>
+<td>number</td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="usedbyentities">Used by Entities</h4>
+<ul>
+<li><a href="#airport">Airport</a></li>
+</ul>
+<hr />
+<h3 id="identifier">Identifier</h3>
+<p><img src="./structures/654c9e1899dfdd3a0412a836/image.svg" alt="Identifier" /></p>
+<h4 id="attributes-10">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheme</td>
+<td></td>
+<td>line</td>
+<td>once</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td></td>
+<td>line</td>
+<td>once</td>
+</tr>
+<tr>
+<td>Pseudonimised?</td>
+<td></td>
+<td>yes/no</td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="usedbyentities-1">Used by Entities</h4>
+<ul>
+<li><a href="#organisation">Organisation</a></li>
+<li><a href="#person">Person</a></li>
+</ul>
+<hr />
+<h3 id="personname">Person Name</h3>
+<p><img src="./structures/65491be86ee1d0a2115b556e/image.svg" alt="Person Name" /></p>
+<h4 id="attributes-11">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FamilyName</td>
+<td></td>
+<td>line</td>
+<td>once</td>
+</tr>
+<tr>
+<td>GivenName1</td>
+<td></td>
+<td>line</td>
+<td>many</td>
+</tr>
+<tr>
+<td>Title</td>
+<td></td>
+<td><a href="#person-titles">Person Titles</a></td>
+<td>once</td>
+</tr>
+<tr>
+<td>NewAtt</td>
+<td></td>
+<td>yes/no</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="usedbyentities-2">Used by Entities</h4>
+<ul>
+<li><a href="#person">Person</a></li>
+</ul>
+<h2 id="structuresinairtravel-1">Structures in Air Travel</h2>
+<h3 id="flightnumber">Flight Number</h3>
+<p>Flight numbers are structured as&nbsp;a two-letter airline code followed by a one to four-digit number.&nbsp;The airline code is assigned by the International Air Transport Association (IATA) and identifies the specific airline operating the flight.&nbsp;The numbers typically represent the route, and airlines often have internal systems for assigning them.&nbsp;While there's no universal standard, some airlines use odd numbers for outbound flights and even numbers for return flights.</p>
+<p><img src="./structures/68138fd73a61968abbe74df9/image.svg" alt="Flight Number" /></p>
+<h4 id="attributes-12">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Airline Code</td>
+<td></td>
+<td>line</td>
+<td>once</td>
+</tr>
+<tr>
+<td>Route Number</td>
+<td></td>
+<td>number</td>
+<td>once</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td></td>
+<td><a href="#timeschedule">timeschedule</a></td>
+<td>once</td>
+</tr>
+<tr>
+<td>text extra att</td>
+<td>for notes</td>
+<td>text</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="usedbyentities-3">Used by Entities</h4>
+<ul>
+<li><a href="#flight">Flight</a></li>
+</ul>
+<hr />
+<h3 id="timeschedule">timeschedule</h3>
+<p><img src="./structures/67e904e41a2201011685b210/image.svg" alt="timeschedule" /></p>
+<h4 id="attributes-13">Attributes</h4>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Data type /<br>Structure /<br>Enumeration</th>
+<th>Occurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>StartDateTime</td>
+<td></td>
+<td>date</td>
+<td>once</td>
+</tr>
+<tr>
+<td>EndDateTime</td>
+<td></td>
+<td>date</td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="usedbystructures">Used by Structures</h4>
+<ul>
+<li><a href="#flight-number">Flight Number</a></li>
+</ul>
+<h2 id="enumerationsinsavvidictionary-1">Enumerations in SAVVI Dictionary</h2>
+<h3 id="persontitles">Person Titles</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mr</td>
+<td></td>
+</tr>
+<tr>
+<td>Mrs</td>
+<td></td>
+</tr>
+<tr>
+<td>Ms</td>
+<td></td>
+</tr>
+<tr>
+<td>Squadron Leader</td>
+<td></td>
+</tr>
+<tr>
+<td>Wing Commander</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="usedbyentities-4">Used by Entities</h4>
+<ul>
+<li><a href="#airport">Airport</a></li>
+</ul>
+<h4 id="usedbystructures-1">Used by Structures</h4>
+<ul>
+<li><a href="#person-name">Person Name</a></li>
+</ul>
+<h2 id="enumerationsinairtravel-1">Enumerations in Air Travel</h2>
+<h3 id="seatclasses">Seat Classes</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Economy</td>
+<td></td>
+</tr>
+<tr>
+<td>Club</td>
+<td></td>
+</tr>
+<tr>
+<td>First</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="usedbyentities-5">Used by Entities</h4>
+<ul>
+<li><a href="#seat">Seat</a></li>
+</ul>
+<h2 id="relationships-8">Relationships</h2>
+<h3 id="bookingmakesreservation">Booking makes Reservation</h3>
+<p><strong>Entity from:</strong> <a href="#booking">Booking</a><br />
+<strong>Entity to:</strong> <a href="#reservation">Reservation</a><br />
+<strong>Cardinality:</strong> one to many  </p>
+<p>this is **edited** using <strong>markdown</strong></p>
+<hr />
+<h3 id="customermakesbooking">Customer makes Booking</h3>
+<p><strong>Entity from:</strong> <a href="#person">Person</a><br />
+<strong>Entity to:</strong> <a href="#booking">Booking</a><br />
+<strong>Cardinality:</strong> one to many  </p>
+<hr />
+<h3 id="bookingagenttakesbooking">Booking Agent takes Booking</h3>
+<p><strong>Entity from:</strong> <a href="#organisation">Organisation</a><br />
+<strong>Entity to:</strong> <a href="#booking">Booking</a><br />
+<strong>Cardinality:</strong> one to many  </p>
+<hr />
+<h3 id="flighthasseat">Flight has Seat</h3>
+<p><strong>Entity from:</strong> <a href="#flight">Flight</a><br />
+<strong>Entity to:</strong> <a href="#seat">Seat</a><br />
+<strong>Cardinality:</strong> one to many  </p>
+<hr />
+<h3 id="travellerhasreservation">Traveller has Reservation</h3>
+<p><strong>Entity from:</strong> <a href="#person">Person</a><br />
+<strong>Entity to:</strong> <a href="#reservation">Reservation</a><br />
+<strong>Cardinality:</strong> one to many  </p>
+<hr />
+<h3 id="reservationofseat">Reservation of Seat</h3>
+<p><strong>Entity from:</strong> <a href="#reservation">Reservation</a><br />
+<strong>Entity to:</strong> <a href="#seat">Seat</a><br />
+<strong>Cardinality:</strong> one to many  </p>
+<hr />
+<h3 id="airportdepartureofflight">Airport departure of Flight</h3>
+<p><strong>Entity from:</strong> <a href="#airport">Airport</a><br />
+<strong>Entity to:</strong> <a href="#flight">Flight</a><br />
+<strong>Cardinality:</strong> one to many  </p>
+<hr />
+<h3 id="airportdestinationofflight">Airport destination of Flight</h3>
+<p><strong>Entity from:</strong> <a href="#airport">Airport</a><br />
+<strong>Entity to:</strong> <a href="#flight">Flight</a><br />
+<strong>Cardinality:</strong> one to many  </p>
+  </main>
+</body>
+</html>

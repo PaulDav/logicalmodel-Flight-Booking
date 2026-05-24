@@ -1,0 +1,31 @@
+digraph  { 
+        graph [overlap=false splines=true nodesep=0.6 ranksep=0.8]
+        node [color=black fillcolor=wheat fontname=Arial fontsize=7]
+        edge [fontname=Arial fontsize=7 labelfontname=Arial labelfontsize=7 labeldistance=1.5]
+    
+        
+        entity_67e8fb321a2201011685a343 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+                <tr>
+                    <td colspan='3' bgcolor='wheat'> Organisation</td></tr>
+                <tr><td bgcolor='wheat'>Attribute</td><td bgcolor='wheat'>Data Type</td><td bgcolor='wheat'>Occurs</td></tr>
+                <tr><td align='left' balign='left' valign='top'>Name</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_67e8fb321a2201011685a346' align='left' balign='left' valign='top'>once</td></tr>
+                <tr><td align='left' balign='left' valign='top'>Identifier</td><td align='left' balign='left' valign='top'>Identifier</td><td PORT='attribute_67e8fb321a2201011685a347' align='left' balign='left' valign='top'>many</td></tr>
+        </table>>, shape=plaintext, URL="entity_67e8fb321a2201011685a343"]; 
+        entity_67e8fb321a2201011685a343_structure_654c9e1899dfdd3a0412a836 [ label=<<table border='0' cellborder='1' cellspacing='0'>
+            <tr>
+                <td colspan='3' bgcolor='grey'> Identifier</td>
+            </tr>
+            <tr>
+                <td bgcolor='grey'>Attribute</td><td bgcolor='grey'>Data Type</td><td bgcolor='grey'>Occurs</td>
+            </tr>
+                        <tr><td align='left' balign='left' valign='top'>Scheme</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_654c9e7499dfdd3a0412a849' align='left' balign='left' valign='top'>once</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>Reference</td><td align='left' balign='left' valign='top'>line</td><td PORT='attribute_654c9e7499dfdd3a0412a84a' align='left' balign='left' valign='top'>once</td></tr>
+                        <tr><td align='left' balign='left' valign='top'>Pseudonimised?</td><td align='left' balign='left' valign='top'>yes/no</td><td PORT='attribute_654c9e7499dfdd3a0412a84b' align='left' balign='left' valign='top'>once</td></tr>
+        </table>>, shape=plaintext, fillcolor="grey", URL="structure_654c9e1899dfdd3a0412a836"]; 
+        concept_67e8e3d31a22010116855ed6 [ label="Booking", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e3d31a22010116855ed6"]; 
+        concept_67e8e2811a22010116855e4e [ label="Flight", shape=oval, height=0.8, width=1, style="filled,rounded", fillcolor="lightblue", URL="concept_67e8e2811a22010116855e4e"]; 
+        entity_67e8fb321a2201011685a343:attribute_67e8fb321a2201011685a347 -> entity_67e8fb321a2201011685a343_structure_654c9e1899dfdd3a0412a836 [style="solid"  arrowhead=none arrowtail=none];
+        entity_67e8fb321a2201011685a343 -> concept_67e8e3d31a22010116855ed6 [style="solid" xlabel="takes\l" ];
+        concept_67e8e3d31a22010116855ed6 -> entity_67e8fb321a2201011685a343 [style="solid" xlabel="booked by\l" ];
+        entity_67e8fb321a2201011685a343 -> concept_67e8e2811a22010116855e4e [style="solid" xlabel="operates\l" ];}
+        

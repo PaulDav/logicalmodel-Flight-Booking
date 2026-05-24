@@ -1,0 +1,583 @@
+{
+    "name": "Flight",
+    "Concepts": [
+        {
+            "idConcept": "67e8e2811a22010116855e4e",
+            "_id": "67e8f9c01a2201011685a0f9",
+            "Concept": {
+                "name": "Flight",
+                "description": "A scheduled flight of an aircraft.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 58,
+                "_id": "67e8e2811a22010116855e4e",
+                "createdAt": "2025-03-30T06:19:45.104Z",
+                "updatedAt": "2025-03-30T06:27:31.085Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            }
+        }
+    ],
+    "Attributes": [
+        {
+            "name": "FlightNumber",
+            "type": "structure",
+            "idStructure": "68138fd73a61968abbe74df9",
+            "occurs": "once",
+            "required": "yes",
+            "_id": "6813915b3a61968abbe74f41",
+            "Structure": {
+                "name": "Flight Number",
+                "description": "Flight numbers are structured as a two-letter airline code followed by a one to four-digit number. The airline code is assigned by the International Air Transport Association (IATA) and identifies the specific airline operating the flight. The numbers typically represent the route, and airlines often have internal systems for assigning them. While there's no universal standard, some airlines use odd numbers for outbound flights and even numbers for return flights.",
+                "Attributes": [
+                    {
+                        "name": "Airline Code",
+                        "type": "data type",
+                        "dataType": "line",
+                        "occurs": "once",
+                        "required": "yes",
+                        "_id": "681390433a61968abbe74e0a"
+                    },
+                    {
+                        "name": "Route Number",
+                        "type": "data type",
+                        "dataType": "number",
+                        "occurs": "once",
+                        "required": "yes",
+                        "_id": "681390433a61968abbe74e0b"
+                    },
+                    {
+                        "name": "Schedule",
+                        "type": "structure",
+                        "idStructure": "67e904e41a2201011685b210",
+                        "occurs": "once",
+                        "required": "no",
+                        "_id": "692b097ae09a2c167621d94c",
+                        "Structure": {
+                            "name": "timeschedule",
+                            "Attributes": [
+                                {
+                                    "name": "StartDateTime",
+                                    "type": "data type",
+                                    "dataType": "date",
+                                    "occurs": "once",
+                                    "required": "yes",
+                                    "_id": "67e904e41a2201011685b211"
+                                },
+                                {
+                                    "name": "EndDateTime",
+                                    "type": "data type",
+                                    "dataType": "date",
+                                    "occurs": "once",
+                                    "required": "yes",
+                                    "_id": "67e905121a2201011685b21e"
+                                }
+                            ],
+                            "status": "in use",
+                            "_id": "67e904e41a2201011685b210",
+                            "createdAt": "2025-03-30T08:46:28.198Z",
+                            "updatedAt": "2025-03-30T08:47:14.691Z",
+                            "DataDictionary": {
+                                "_id": "67e9039b1a2201011685b16f",
+                                "name": "Air Travel",
+                                "namespace": "https://dictionaries.makeup.com/flights",
+                                "prefix": "atd",
+                                "idUser": 999,
+                                "status": "under construction",
+                                "seq": 6,
+                                "createdAt": "2025-03-30T08:40:59.473Z",
+                                "updatedAt": "2026-03-17T10:17:45.424Z",
+                                "__v": 0,
+                                "description": "This is some text"
+                            }
+                        }
+                    },
+                    {
+                        "name": "text extra att",
+                        "description": "for notes",
+                        "type": "data type",
+                        "dataType": "text",
+                        "_id": "69b40fd9f98ec4cc48ecbf62"
+                    }
+                ],
+                "status": "in use",
+                "_id": "68138fd73a61968abbe74df9",
+                "createdAt": "2025-05-01T15:14:31.923Z",
+                "updatedAt": "2026-03-13T13:23:37.913Z",
+                "DataDictionary": {
+                    "_id": "67e9039b1a2201011685b16f",
+                    "name": "Air Travel",
+                    "namespace": "https://dictionaries.makeup.com/flights",
+                    "prefix": "atd",
+                    "idUser": 999,
+                    "status": "under construction",
+                    "seq": 6,
+                    "createdAt": "2025-03-30T08:40:59.473Z",
+                    "updatedAt": "2026-03-17T10:17:45.424Z",
+                    "__v": 0,
+                    "description": "This is some text"
+                }
+            }
+        },
+        {
+            "name": "DepartureDateTime",
+            "type": "data type",
+            "dataType": "datetime",
+            "occurs": "once",
+            "required": "yes",
+            "_id": "67e8f9c01a2201011685a0fa"
+        },
+        {
+            "name": "ArrivalDateTime",
+            "type": "data type",
+            "dataType": "datetime",
+            "occurs": "once",
+            "required": "yes",
+            "_id": "67e8f9c01a2201011685a0fb"
+        }
+    ],
+    "status": "in use",
+    "seq": 26,
+    "_id": "67e8f9c01a2201011685a0f8",
+    "createdAt": "2025-04-07T14:21:59.892Z",
+    "updatedAt": "2025-12-15T13:20:51.707Z",
+    "Links": [
+        {
+            "name": "seatOfFlight",
+            "label": "of",
+            "inverseLabel": "has",
+            "idConceptFrom": "67e8e39a1a22010116855eab",
+            "idConceptTo": "67e8e2811a22010116855e4e",
+            "status": "in use",
+            "seq": 26,
+            "_id": "67e8e9cb1a220101168565fb",
+            "createdAt": "2025-03-30T06:50:51.131Z",
+            "updatedAt": "2025-03-30T06:50:51.131Z",
+            "ConceptModel": {
+                "_id": "67e8dd761a22010116855e03",
+                "name": "Flight Booking",
+                "description": "This is demonstration of **dsd** a concept model.",
+                "namespace": "http://models.madeup.com/flightbooking",
+                "prefix": "fltb",
+                "idUser": 999,
+                "status": "private",
+                "seq": 12,
+                "createdAt": "2025-03-30T05:58:14.800Z",
+                "updatedAt": "2026-03-21T13:12:00.504Z",
+                "__v": 0
+            },
+            "ConceptFrom": {
+                "name": "Seat",
+                "description": "A bookable seat on a FLIGHT.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 61,
+                "_id": "67e8e39a1a22010116855eab",
+                "createdAt": "2025-03-30T06:24:26.394Z",
+                "updatedAt": "2025-03-30T06:27:46.271Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            },
+            "ConceptTo": {
+                "name": "Flight",
+                "description": "A scheduled flight of an aircraft.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 58,
+                "_id": "67e8e2811a22010116855e4e",
+                "createdAt": "2025-03-30T06:19:45.104Z",
+                "updatedAt": "2025-03-30T06:27:31.085Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            }
+        },
+        {
+            "name": "operatesFlight",
+            "label": "operates",
+            "inverseLabel": "operated by",
+            "idConceptFrom": "67e8e54b1a22010116855fda",
+            "idConceptTo": "67e8e2811a22010116855e4e",
+            "status": "in use",
+            "seq": 27,
+            "_id": "67e8ea5c1a220101168566e2",
+            "createdAt": "2025-03-30T06:53:16.920Z",
+            "updatedAt": "2025-03-30T06:53:16.920Z",
+            "ConceptModel": {
+                "_id": "67e8dd761a22010116855e03",
+                "name": "Flight Booking",
+                "description": "This is demonstration of **dsd** a concept model.",
+                "namespace": "http://models.madeup.com/flightbooking",
+                "prefix": "fltb",
+                "idUser": 999,
+                "status": "private",
+                "seq": 12,
+                "createdAt": "2025-03-30T05:58:14.800Z",
+                "updatedAt": "2026-03-21T13:12:00.504Z",
+                "__v": 0
+            },
+            "ConceptFrom": {
+                "name": "Flight Operator",
+                "description": "An Organisation that operates Flights",
+                "SuperConcepts": [
+                    {
+                        "idConcept": "657863ff27c9212618cdb053"
+                    }
+                ],
+                "status": "in use",
+                "seq": 66,
+                "_id": "67e8e54b1a22010116855fda",
+                "createdAt": "2025-03-30T06:31:39.187Z",
+                "updatedAt": "2025-03-30T06:36:31.004Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            },
+            "ConceptTo": {
+                "name": "Flight",
+                "description": "A scheduled flight of an aircraft.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 58,
+                "_id": "67e8e2811a22010116855e4e",
+                "createdAt": "2025-03-30T06:19:45.104Z",
+                "updatedAt": "2025-03-30T06:27:31.085Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            }
+        },
+        {
+            "name": "departsFrom",
+            "label": "departs from",
+            "inverseLabel": "departure of",
+            "idConceptFrom": "67e8e2811a22010116855e4e",
+            "idConceptTo": "67e8e3611a22010116855e8e",
+            "status": "in use",
+            "seq": 29,
+            "_id": "67e8ecf11a220101168568bf",
+            "createdAt": "2025-03-30T07:04:17.146Z",
+            "updatedAt": "2025-03-30T07:31:00.689Z",
+            "ConceptModel": {
+                "_id": "67e8dd761a22010116855e03",
+                "name": "Flight Booking",
+                "description": "This is demonstration of **dsd** a concept model.",
+                "namespace": "http://models.madeup.com/flightbooking",
+                "prefix": "fltb",
+                "idUser": 999,
+                "status": "private",
+                "seq": 12,
+                "createdAt": "2025-03-30T05:58:14.800Z",
+                "updatedAt": "2026-03-21T13:12:00.504Z",
+                "__v": 0
+            },
+            "ConceptFrom": {
+                "name": "Flight",
+                "description": "A scheduled flight of an aircraft.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 58,
+                "_id": "67e8e2811a22010116855e4e",
+                "createdAt": "2025-03-30T06:19:45.104Z",
+                "updatedAt": "2025-03-30T06:27:31.085Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            },
+            "ConceptTo": {
+                "name": "Airport",
+                "description": "A place where AIRCRAFT can takeoff or land.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 60,
+                "_id": "67e8e3611a22010116855e8e",
+                "createdAt": "2025-03-30T06:23:29.214Z",
+                "updatedAt": "2026-01-23T09:39:49.137Z",
+                "notes": "This is testing State.FormData",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            }
+        },
+        {
+            "name": "destination",
+            "label": "destination",
+            "inverseLabel": "destination of",
+            "idConceptFrom": "67e8e2811a22010116855e4e",
+            "idConceptTo": "67e8e3611a22010116855e8e",
+            "status": "in use",
+            "seq": 30,
+            "_id": "67e8ed191a220101168569b5",
+            "createdAt": "2025-03-30T07:04:57.851Z",
+            "updatedAt": "2025-03-30T07:04:57.851Z",
+            "ConceptModel": {
+                "_id": "67e8dd761a22010116855e03",
+                "name": "Flight Booking",
+                "description": "This is demonstration of **dsd** a concept model.",
+                "namespace": "http://models.madeup.com/flightbooking",
+                "prefix": "fltb",
+                "idUser": 999,
+                "status": "private",
+                "seq": 12,
+                "createdAt": "2025-03-30T05:58:14.800Z",
+                "updatedAt": "2026-03-21T13:12:00.504Z",
+                "__v": 0
+            },
+            "ConceptFrom": {
+                "name": "Flight",
+                "description": "A scheduled flight of an aircraft.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 58,
+                "_id": "67e8e2811a22010116855e4e",
+                "createdAt": "2025-03-30T06:19:45.104Z",
+                "updatedAt": "2025-03-30T06:27:31.085Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            },
+            "ConceptTo": {
+                "name": "Airport",
+                "description": "A place where AIRCRAFT can takeoff or land.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 60,
+                "_id": "67e8e3611a22010116855e8e",
+                "createdAt": "2025-03-30T06:23:29.214Z",
+                "updatedAt": "2026-01-23T09:39:49.137Z",
+                "notes": "This is testing State.FormData",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            }
+        },
+        {
+            "name": "usesAircraft",
+            "label": "uses",
+            "inverseLabel": "of",
+            "idConceptFrom": "67e8e2811a22010116855e4e",
+            "idConceptTo": "67e8e2df1a22010116855e67",
+            "status": "in use",
+            "seq": 33,
+            "_id": "67e8f3931a22010116857830",
+            "createdAt": "2025-03-30T07:32:35.235Z",
+            "updatedAt": "2025-03-30T07:32:35.235Z",
+            "ConceptModel": {
+                "_id": "67e8dd761a22010116855e03",
+                "name": "Flight Booking",
+                "description": "This is demonstration of **dsd** a concept model.",
+                "namespace": "http://models.madeup.com/flightbooking",
+                "prefix": "fltb",
+                "idUser": 999,
+                "status": "private",
+                "seq": 12,
+                "createdAt": "2025-03-30T05:58:14.800Z",
+                "updatedAt": "2026-03-21T13:12:00.504Z",
+                "__v": 0
+            },
+            "ConceptFrom": {
+                "name": "Flight",
+                "description": "A scheduled flight of an aircraft.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 58,
+                "_id": "67e8e2811a22010116855e4e",
+                "createdAt": "2025-03-30T06:19:45.104Z",
+                "updatedAt": "2025-03-30T06:27:31.085Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            },
+            "ConceptTo": {
+                "name": "Aircraft",
+                "description": "An asset that can be used to fulfil a FLIGHT.",
+                "SuperConcepts": [],
+                "status": "in use",
+                "seq": 59,
+                "_id": "67e8e2df1a22010116855e67",
+                "createdAt": "2025-03-30T06:21:19.843Z",
+                "updatedAt": "2025-03-30T06:21:19.843Z",
+                "ConceptModel": {
+                    "_id": "67e8dd761a22010116855e03",
+                    "name": "Flight Booking",
+                    "description": "This is demonstration of **dsd** a concept model.",
+                    "namespace": "http://models.madeup.com/flightbooking",
+                    "prefix": "fltb",
+                    "idUser": 999,
+                    "status": "private",
+                    "seq": 12,
+                    "createdAt": "2025-03-30T05:58:14.800Z",
+                    "updatedAt": "2026-03-21T13:12:00.504Z",
+                    "__v": 0
+                }
+            }
+        }
+    ],
+    "Revisions": [
+        {
+            "_id": "6813915b3a61968abbe74f15",
+            "idAbout": "67e8f9c01a2201011685a0f8",
+            "report": true,
+            "idUser": 999,
+            "seq": 240,
+            "createdAt": "2025-05-01T15:20:59.322Z",
+            "updatedAt": "2025-05-01T15:20:59.322Z",
+            "__v": 0
+        },
+        {
+            "_id": "681394f83a61968abbe75174",
+            "idAbout": "67e8f9c01a2201011685a0f8",
+            "report": true,
+            "idUser": 999,
+            "seq": 241,
+            "createdAt": "2025-05-01T15:36:24.460Z",
+            "updatedAt": "2025-05-01T15:36:24.460Z",
+            "__v": 0
+        },
+        {
+            "_id": "69400b33a25a7998ebe145c2",
+            "idAbout": "67e8f9c01a2201011685a0f8",
+            "report": true,
+            "idUser": 999,
+            "seq": 271,
+            "createdAt": "2025-12-15T13:20:51.719Z",
+            "updatedAt": "2025-12-15T13:20:51.719Z",
+            "__v": 0
+        }
+    ],
+    "LogicalModel": {
+        "_id": "67e8f89d1a2201011685a03e",
+        "name": "Flight Booking",
+        "description": "The **logical** model for flight booking",
+        "namespace": "http://models.madeup.com/flightbooking",
+        "prefix": "fltb",
+        "idUser": 999,
+        "status": "published",
+        "seq": 4,
+        "createdAt": "2025-03-30T07:54:05.660Z",
+        "updatedAt": "2026-05-24T10:41:29.530Z",
+        "__v": 0,
+        "id": "67e8f89d1a2201011685a03e",
+        "uri": "http://def.localhost/logicalmodel/4",
+        "Owner": {
+            "id": 999,
+            "username": "madeup",
+            "organisation": "Made Up Organisation - as a Sandbox for the Designer",
+            "uriOrganisation": "http://id.savviuk.org/organisations/madeup"
+        },
+        "Version": {
+            "_id": "6a12d5fa866f32cf5d4730e2",
+            "idAbout": "67e8f89d1a2201011685a03e",
+            "name": "Test of Readme",
+            "description": "Testing the format of Indexes.",
+            "type": "logicalmodel",
+            "idUser": 999,
+            "seq": 52,
+            "createdAt": "2026-05-24T10:42:02.379Z",
+            "updatedAt": "2026-05-24T10:42:02.379Z",
+            "__v": 0
+        }
+    }
+}
